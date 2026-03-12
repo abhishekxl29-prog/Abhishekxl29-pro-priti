@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Priti 🥺</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe4e1 0%, #ffc0cb 100%); /* Premium Light Pink Gradient */
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.6);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid #ffdae0;
+            display: none; /* Sabko pehle hide karenge */
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Jo screen active hogi sirf vo dikhegi */
+        .card.active {
+            display: flex; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gif-container {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #fff0f3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: white;
+            background-color: #ff6b81;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #ff4757;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        /* Last screen buttons */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            height: 50px;
+            position: relative;
+        }
+
+        .btn-yes {
+            background-color: #2ed573;
+        }
+
+        .btn-yes:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-no {
+            background-color: #a4b0be;
+            position: absolute; /* Bhaagne ke liye */
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 3s infinite ease-in;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" style="left: 10%; animation-delay: 0s;">💖</div>
+    <div class="floating-hearts" style="left: 30%; animation-delay: 1s;">🌸</div>
+    <div class="floating-hearts" style="left: 70%; animation-delay: 0.5s;">🥺</div>
+    <div class="floating-hearts" style="left: 90%; animation-delay: 1.5s;">💖</div>
+
+    <div class="card active" id="screen1">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/83p1-T21vSIAAAAi/sad-bear.gif" alt="Sad Teddy">
+        </div>
+        <h2>Sorry Priti ek baar galati ho gai aab nhi hogi tum naraz ho sorry please 🥺</h2>
+        <button class="btn" onclick="nextScreen(1, 2)">Next ➡️</button>
+    </div>
+
+    <div class="card" id="screen2">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/5t_5aWq9rOMAAAAi/milk-and-mocha-bear-couple.gif" alt="Pleading Teddy">
+        </div>
+        <h2>And ek aur baat... please Riya ko mat batana pls bro ab nhi karunga 😭🙏</h2>
+        <button class="btn" onclick="nextScreen(2, 3)">Next ➡️</button>
+    </div>
+
+    <div class="card" id="screen3">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/tYpXwK2sV5sAAAAi/cute-bear.gif" alt="Cute Teddy Asking">
+        </div>
+        <h2>Sorry Priti, cute sa sorry! Maaf kiya? 💖</h2>
+        
+        <div class="button-group">
+            <button class="btn btn-yes" onclick="nextScreen(3, 4)">Yes ❤️</button>
+            <button class="btn btn-no" id="noBtn">No 😠</button>
+        </div>
+    </div>
+
+    <div class="card" id="screen4">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/aKFaZBrZ_sAAAAAi/tkthao219-bear.gif" alt="Happy Teddy">
+        </div>
+        <h2 style="color: #2ed573;">Yayy! Thank you so much Priti! 🎉❤️</h2>
+        <p style="color: #636e72; font-size: 16px;">Main promise yaad rakhunga! Best friends forever!</p>
+    </div>
+
+    <script>
+        // Screen change karne ka function
+        function nextScreen(current, next) {
+            document.getElementById('screen' + current).classList.remove('active');
+            document.getElementById('screen' + next).classList.add('active');
+            
+            // Jab screen 3 load ho toh No button ko align kar do
+            if(next === 3) {
+                const noBtn = document.getElementById('noBtn');
+                noBtn.style.left = "55%"; // Yes ke side mein rakhne ke liye
+            }
+        }
+
+        // NO Button ko dodge karwane ka logic
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            // Screen limits calculate karna
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Touch aur mouse dono par kaam karega
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Click hone se rokne ke liye
+            moveButton();
+        });
+    </script>
+
+</body>
+</html>
